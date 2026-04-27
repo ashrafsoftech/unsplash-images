@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useGlobalContext } from "./context";
-const url =
-  "https://api.unsplash.com/search/photos?client_id=LQvOCmUmVd4fDigyuOc6AXLnjOKyzfJq0wIZC3Oamy8";
+const url = `https://api.unsplash.com/search/photos?client_id=${import.meta.env.VITE_API_KEY}`;
+
+console.log(import.meta.env.VITE_API_KEY);
 
 const Gallery = () => {
   const { searchTerm } = useGlobalContext();
@@ -35,7 +36,7 @@ const Gallery = () => {
   if (imageResults.length < 1) {
     return (
       <section className="image-container">
-        <h4>Loading...</h4>
+        <h4>No Result Found.</h4>
       </section>
     );
   }
